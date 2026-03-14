@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Pra você 💜</title>
+
+<style>
+
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(180deg, #d9a7ff, #b57edc);
+    text-align: center;
+    color: white;
+}
+
+/* TEXTO */
+.caixa {
+    position: relative;
+    top: 20%;
+    z-index: 2;
+}
+
+button {
+    padding: 15px;
+    font-size: 18px;
+    background: #ff4da6;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ff1a8c;
+}
+
+/* CORAÇÕES */
+.heart {
+    position: absolute;
+    color: pink;
+    font-size: 20px;
+    animation: cair 5s linear infinite;
+}
+
+@keyframes cair {
+    0% {
+        transform: translateY(-10%);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="caixa">
+
+<h1>Oi…</h1>
+
+<p>
+Queria te pedir desculpa pelo que aconteceu ontem.<br><br>
+
+Eu não te ignorei de propósito, eu gosto de falar com você.<br>
+Você é muito importante pra mim, mais que uma amiga.<br><br>
+
+Nossa relação significa muito pra mim e eu não quero perder isso.<br><br>
+
+Clica no botão aqui embaixo 💜
+</p>
+
+<button onclick="mostrar()">
+Clique aqui
+</button>
+
+<h2 id="msg"></h2>
+
+</div>
+
+<script>
+
+function mostrar() {
+    document.getElementById("msg").innerHTML =
+    "Eu amo você 💜 Você é muito especial pra mim.";
+}
+
+/* criar corações infinitos */
+function criarCoracao() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.innerHTML = "💜";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (10 + Math.random() * 30) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+setInterval(criarCoracao, 300);
+
+</script>
+
+</body>
+</html>
